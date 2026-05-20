@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: sweet-neha-25223e6e01-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-cb02db-coll-2e1fd04b8dc647bfb0d75f5fb1bf8a95/ # e.g. /infallible-naveen-... sweet-neha-25223e6e01/
+  scaleTargetRef:
+    name: sweet-neha-25223e6e01-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: sweet-neha-25223e6e01-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
